@@ -1,0 +1,20 @@
+---
+title: How many low-cost sensors do you need?
+date: 2026-10-09
+excerpt: The case for using many cheap sensors over a few expensive ones.
+---
+
+I recently published a [paper](https://pubs.acs.org/aeacd5/article/doi/10.1021/acsestair.6c00035/5437156/How-Many-PM2-5-Sensors-are-Needed-to-Estimate) with a colleague in my lab, supported by collaborators in India and Bangladesh.
+
+The objective of this study was simple -- to answer the question given in the title: "How many $PM_{2.5}$ sensors are needed to estimate daily and annual deployed-network mean concentrations in city-scale sensor networks?" In hindsight the conclusion is somewhat obvious: not many, maybe 5-10 low-cost sensors within a network, provided that they are well-mainted. Granted, if your objective is to understand neighborhood variability, you need 5-10 sensors per _neighborhood_. However, the policy-relevant estimands of interest are the daily and annual mean, in accordance with WHO guidelines for air pollution exposure.
+
+We were originally thinking that few sensors would suffice, but for a different reason than we ultimately concluded. We figured that observations at any given point in time are highly spatially autocorrelated, which would mean that adding more sensors would yield less additional information. Statistically, the effective sample size does not increase much if an observation is added to a sample that is highly correlated with other observations, because this additional sample does not add new information.
+
+To test this theory, we considered how subsamples represent the total set of observations within sensor networks across Southeast Asia and in Chicago. To my surprise, the autocorrelation hypothesis was wrong at the spatial scales we considered. Because sensors tended not to be closer than 1-2 km from each other, there was no detectable autocorrelation, which means that observations are effectively spatially independent.
+The set of observations at any given time are then roughly normally distributed around some mean value that represents the city mean. This means that the city-wide mean may be estimated as a simple average of observations, and the uncertainty about this mean is simply described the standard error, $\sigma/\sqrt{N}$, where $\sigma$ is the standard deviation and $N$ is the number of sensors in the network. This relationship can be used to determine how many sensors are needed, if you have a reasonable idea on the spatial variability of air quality in the area.
+
+This finding suggests that daily and annual mean air pollution exposure are almost completely dominated by large-scale sources and meteorology, and not by local sources. That being said, there could be highly localized, consistent sources that would elevate the neighborhood mean, but such sources would have a limited spatial effect (for example, the impact of such a source would impact air pollution with a radius less than 2km). At the very least, we were not able to detect this kind of localized, consistent effect.
+
+Before doing this analysis, I had thought that this presented a textbook case of block kriging, which is a method for using spatially autocorrelated data to estimate an areal mean. In fact, this is exactly that problem -- there were simply not meaningful autocorrelation over the sensor networks we studied. That being said, the block kriging estimator does provide insight into optimal sensor placement, as this estimator has a variance that is informed by spatial autocorrelation. A network with sensors that are more clustered will have greater variance than a network with sensors that are more uniformly spread throughout an area. The paper (and its appendices) go through this concept in detail.
+
+The bottom line however, is that unless your sensors are very close to each other, a random sample of around 5-10 low-cost **but well-maintained** sensors often suffices for city-wide regulatory monitoring. However, if you are deploying sensors, try to get a balanced sample over the area -- that's pretty much never a bad idea. Block kriging is one quantitative method for validating this balance.

@@ -18,6 +18,13 @@ export const researchProjects = [
 
 export const publications = [
     {
+        title: 'How Many PM2.5 Sensors are Needed to Estimate Daily and Annual Deployed-Network Mean Concentrations in City-Scale Sensor Networks?',
+        authors: 'T. Bajgain, Z. D. Calhoun, S. Tripathi, A. Salam, V. Jain, S. Madhwal, S. Zaman, S. Roy, M. Bergin, & D. Carlson',
+        venue: 'ES&T Air',
+        year: 2026,
+        link: 'https://doi.org/10.1021/acsestair.6c00035'
+    },
+    {
         title: 'Probabilistic interpolation of crowdsourced meteorological data for higher-resolution gridded estimates of surface air temperature',
         authors: 'Z. D. Calhoun, M. Bergin, D. Carlson',
         venue: 'Urban Climate',
@@ -42,6 +49,13 @@ export const publications = [
 
 export const teachingTimeline = [
     {
+        course: "EGR105: Computing for Engineers",
+        term: "Fall 2026",
+        role: "Teaching Fellow",
+        description:
+            "Support in-class activities and teach 2 hour labs weekly, as well as develop course content."
+    },
+    {
         course: 'Air Pollution Engineering',
         term: 'Spring 2025',
         role: 'Guest Lecturer',
@@ -65,6 +79,10 @@ export const teachingTimeline = [
 ]
 
 export const newsItems = [
+    {
+        date: "September 2026",
+        text: "Article published in ES&T Air on low-cost sensors for air pollution"
+    },
     {
         date: "June 2026",
         text: "My article on interpolating crowdsourced data was published at Urban Climate."

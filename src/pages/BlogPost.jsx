@@ -1,6 +1,9 @@
 import { useMemo } from 'react'
 import ReactMarkdown from 'react-markdown'
+import rehypeKatex from 'rehype-katex'
+import remarkMath from 'remark-math'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
+import 'katex/dist/katex.min.css'
 import { getPostBySlug } from '../posts/index.js'
 
 function BlogPost() {
@@ -37,7 +40,9 @@ function BlogPost() {
                     {post.excerpt && <p className="blog-post__excerpt">{post.excerpt}</p>}
                 </header>
                 <div className="blog-post__content">
-                    <ReactMarkdown>{post.content}</ReactMarkdown>
+                    <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
+                        {post.content}
+                    </ReactMarkdown>
                 </div>
             </article>
         </main>
